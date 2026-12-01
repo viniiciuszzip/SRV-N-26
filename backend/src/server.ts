@@ -4,6 +4,7 @@
 import express from 'express';
 import cors from 'cors';
 import path from 'node:path';
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { db } from './db.js';
 
@@ -271,12 +272,26 @@ app.post('/api/movimentos', (req, res) => {
 });
 
 // ---------------------------------------------------------------------------
-// Tratamento de rotas inexistentes (404 customizado - Aula 14, Ex. 5)
+// Tratamento de rotas inexistentes da API (404 customizado - Aula 14, Ex. 5)
 // ---------------------------------------------------------------------------
 app.use('/api', (req, res) => {
   res.status(404).json({ erro: 404, mensagem: `A rota '${req.method} ${req.originalUrl}' não existe neste servidor.` });
 });
 
+// ---------------------------------------------------------------------------
+// Servir o frontend buildado (Vite → dist) em produção (ex.: Render)
+// As rotas da API acima são priorizadas; o restante serve os arquivos staticos.
+// ---------------------------------------------------------------------------
+const frontendDist = path.join(__dirname, '..', '..', 'frontend', 'dist');
+if (fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  // SPA fallback: qualquer rota não-API retorna o index.html (roteamento client-side)
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+  console.log(`[static] Servindo frontend buildado de ${frontendDist}`);
+}
+
 app.listen(Number(PORT), '0.0.0.0', () => {
-  console.log(`🚀 API de estoque rodando em http://localhost:${PORT}`);
+  console.log(`🚀 Sistema de estoque rodando em http://localhost:${PORT}`);
 });
