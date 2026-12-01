@@ -1,0 +1,20 @@
+# Dependências
+node_modules/
+
+# Build / compilação
+backend/dist/
+frontend/dist/
+
+# Banco de dados (persistência local - não commitar dados locais)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Variáveis de ambiente
+.env
+
+# Logs e sistema
+*.log
+.DS_Store

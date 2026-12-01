@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Gestão de Estoque — ADS</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>📦 Sistema de Gestão de Estoque</h1>
+    <p>Cadastro e controle de estoque — sem módulo de venda</p>
+  </header>
+
+  <main class="container">
+    <!-- Painel de resumo (dashboard) -->
+    <section class="resumo" id="resumo">
+      <div class="card-resumo"><span class="numero" id="stat-produtos">0</span><span class="label">Produtos</span></div>
+      <div class="card-resumo"><span class="numero" id="stat-valor">R$ 0,00</span><span class="label">Valor do Estoque</span></div>
+      <div class="card-resumo"><span class="numero" id="stat-abaixo">0</span><span class="label">Abaixo do Mínimo</span></div>
+      <div class="card-resumo"><span class="numero" id="stat-categorias">0</span><span class="label">Categorias</span></div>
+    </section>
+
+    <!-- Barra de controles -->
+    <section class="controles">
+      <div class="controle-grupo">
+        <input type="search" id="busca" placeholder="🔍 Buscar por nome ou descrição..." />
+        <select id="filtro-categoria"><option value="">Todas as categorias</option></select>
+        <label class="checkbox"><input type="checkbox" id="filtro-abaixo" /> Apenas abaixo do mínimo</label>
+      </div>
+      <div class="controle-grupo">
+        <button class="btn btn-secondary" id="btn-novo-movimento">➕ Movimentação</button>
+        <button class="btn btn-primary" id="btn-novo-produto">＋ Novo Produto</button>
+      </div>
+    </section>
+
+    <!-- Tabela de produtos -->
+    <section class="tabela-wrap">
+      <table class="tabela" id="tabela-produtos">
+        <thead>
+          <tr>
+            <th>Produto</th><th>Categoria</th><th>Quantidade</th><th>Mínimo</th>
+            <th>Unidade</th><th>Preço de Custo</th><th>Status</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+      <p class="vazio" id="vazio" hidden>Nenhum produto encontrado.</p>
+    </section>
+  </main>
+
+  <!-- Modal de produto -->
+  <div class="overlay" id="overlay-produto" hidden>
+    <div class="modal">
+      <h2 id="modal-titulo">＋ Novo Produto</h2>
+      <form id="form-produto">
+        <input type="hidden" id="produto-id" />
+        <label>Nome *<input type="text" id="produto-nome" required /></label>
+        <label>Descrição<textarea id="produto-descricao" rows="2"></textarea></label>
+        <div class="linha">
+          <label>Categoria
+            <select id="produto-categoria"></select>
+          </label>
+          <label>Quantidade *<input type="number" id="produto-quantidade" min="0" step="1" value="0" required /></label>
+        </div>
+        <div class="linha">
+          <label>Estoque Mínimo *<input type="number" id="produto-minimo" min="0" step="1" value="0" required /></label>
+          <label>Unidade<input type="text" id="produto-unidade" value="un" /></label>
+        </div>
+        <label>Preço de Custo (R$) *<input type="number" id="produto-preco" min="0" step="0.01" value="0" required /></label>
+        <div class="modal-acoes">
+          <button type="button" class="btn btn-secondary" id="btn-cancelar-produto">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de movimentação -->
+  <div class="overlay" id="overlay-movimento" hidden>
+    <div class="modal modal-small">
+      <h2>🔄 Movimentação de Estoque</h2>
+      <form id="form-movimento">
+        <label>Produto *
+          <select id="movimento-produto" required></select>
+        </label>
+        <div class="linha">
+          <label>Tipo *
+            <select id="movimento-tipo">
+              <option value="entrada">Entrada (+)</option>
+              <option value="saida">Saída (−)</option>
+            </select>
+          </label>
+          <label>Quantidade *<input type="number" id="movimento-quantidade" min="1" step="1" value="1" required /></label>
+        </div>
+        <label>Motivo (opcional)<input type="text" id="movimento-motivo" placeholder="ex.: ajuste de inventário" /></label>
+        <div class="modal-acoes">
+          <button type="button" class="btn btn-secondary" id="btn-cancelar-movimento">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Registrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Painel de movimentações recentes -->
+  <section class="movimentos-section">
+    <h2>📜 Movimentações Recentes</h2>
+    <table class="tabela">
+      <thead>
+        <tr><th>Data/Hora</th><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Motivo</th></tr>
+      </thead>
+      <tbody id="corpo-movimentos"></tbody>
+    </table>
+  </section>
+
+  <footer class="rodape">Front-end Frameworks — ADS · Node.js + Express + TypeScript + SQLite</footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
