@@ -250,11 +250,21 @@ input[type="search"] {
   position: fixed;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  padding: 16px;
+}
+
+/* Importante: o atributo 'hidden' deve ocultar o overlay.
+   Sem esta regra, o display:flex abaixo sobrescreveria o hidden e os
+   modals ficariam sempre abertos, travando a tela. */
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay:not([hidden]) {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 100;
-  padding: 16px;
 }
 
 .modal {
