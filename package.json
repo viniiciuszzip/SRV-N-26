@@ -1,0 +1,10 @@
+{
+  "name": "sistema-estoque",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de Gestão de Estoque (sem venda) - Node.js + Express + TypeScript + SQLite + Vite",
+  "scripts": {
+    "build": "npm install --prefix frontend --no-audit --no-fund && npm run build --prefix frontend && npm install --prefix backend --no-audit --no-fund && npm run build --prefix backend",
+    "start": "node backend/dist/server.js"
+  }
+}

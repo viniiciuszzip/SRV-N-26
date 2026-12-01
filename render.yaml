@@ -1,18 +1,16 @@
 # Render Blueprint - Sistema de Gestão de Estoque (sem venda)
 # Um único serviço web: Express serve a API REST e o frontend buildado (Vite).
+# Os scripts build/start estão no package.json da raiz do repositório.
 services:
   - type: web
     name: sistema-estoque
     plan: free
     runtime: node
     autoDeploy: true
-    # Build completo: back-end (TS → JS) + front-end (Vite → dist)
-    buildCommand: |
-      npm install --prefix backend --omit=dev --no-audit --no-fund && \
-      npm install --prefix frontend --no-audit --no-fund && \
-      npm run build --prefix frontend && \
-      npm run build --prefix backend
-    startCommand: node backend/dist/server.js
+    # Build: monta frontend (Vite) e backend (TypeScript) via scripts do root
+    # Não omitir devDependencies: o build do backend precisa do TypeScript (tsc).
+    buildCommand: npm install && npm run build
+    startCommand: npm start
     envVars:
       - key: NODE_ENV
         value: production
