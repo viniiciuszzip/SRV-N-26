@@ -1,4 +1,4 @@
-# 📦 Sistema de Gestão de Estoque (sem venda)
+#  Sistema de Gestão de Estoque (sem venda)
 
 Sistema full-stack para **gestão de estoque** — controle de produtos, categorias,
 movimentações de entrada/saída e dashboard com resumo. **Sem módulo de venda**,
@@ -16,7 +16,7 @@ Aplicando o conteúdo da disciplina **Front-end Frameworks (ADS — UNAMA)**:
 | **HTML/CSS** (Box Model, reset, variáveis, hover) | `frontend/index.html`, `frontend/src/style.css` (Aulas 4–5) |
 | **Vite** (dev server com proxy, ESM) | `frontend/vite.config.ts` (Aula 6) |
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 - **Dashboard** com resumo: total de produtos, valor do estoque (custo), itens abaixo do mínimo e categorias
 - **Cadastro de produtos** (CRUD completo): nome, descrição, categoria, quantidade, estoque mínimo, unidade e preço de custo
@@ -27,7 +27,7 @@ Aplicando o conteúdo da disciplina **Front-end Frameworks (ADS — UNAMA)**:
 - **Validações** no front-end e no back-end (400 Bad Request)
 - **404 customizado** para rotas inexistentes
 
-## 🏗️ Arquitetura
+##  Arquitetura
 
 ```
 sistema-estoque/
@@ -47,7 +47,7 @@ sistema-estoque/
 └── .gitignore
 ```
 
-## 🚀 Como executar
+##  Como executar
 
 ### 1. Backend (API)
 ```bash
@@ -66,7 +66,7 @@ npm run dev          # rodando em http://localhost:5173
 Abra **http://localhost:5173** no navegador. O Vite faz o proxy das requisições
 `/api` para a API na porta 3000.
 
-## 📡 API REST
+##  API REST
 
 | Método | Rota | Descrição |
 |---|---|---|
@@ -81,7 +81,7 @@ Abra **http://localhost:5173** no navegador. O Vite faz o proxy das requisiçõe
 | GET | `/api/movimentos` | Histórico de movimentações |
 | POST | `/api/movimentos` | Registrar entrada/saída de estoque |
 
-## 🛠️ Tecnologias
+##  Tecnologias
 
 - **Backend:** Node.js, Express, TypeScript, better-sqlite3, CORS
 - **Frontend:** Vite, TypeScript, HTML5, CSS3 (theme escuro)
